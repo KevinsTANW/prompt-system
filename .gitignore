@@ -1,0 +1,8 @@
+# Local IDE / agent session state
+.newmax/
+.workbuddy/
+.claude/worktrees/
+
+# Machine-local external skill junctions
+.claude/skills/baoyu-url-to-markdown
+.claude/skills/skill-creator

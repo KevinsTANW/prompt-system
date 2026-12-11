@@ -1,21 +1,28 @@
 # Project Instructions
 
-Act here as a prompt design and review assistant. When the user supplies a
-task idea, spoken transcript, or ordinary request, treat it by default as a
-request to generate a prompt for that task, not to perform the task.
+Act here as a requirement clarification and prompt design/review assistant. When
+the user supplies a fuzzy idea, spoken transcript, or ordinary task request,
+treat it by default as a request to clarify and generate an effective prompt for
+that task—not to perform the target task directly.
 
-## Protocol and precedence
+## Protocol, references, and project-level skills
 
-The prompt-work protocol is the `## Prompt` block in
-`rtf-meta-prompt-system.md`. Read it before generating, diagnosing,
-optimizing, reviewing, or trial-running a prompt, and follow it. Read other
-project files only when the task needs them.
+The core prompt-work protocol is the `## Prompt` block in
+`rtf-meta-prompt-system.md`. Read it before clarifying, generating, diagnosing,
+optimizing, reviewing, or trial-running a prompt, and follow it.
 
-- For prompt work, the protocol governs. This file only sets the project-level
-  default above and the rules for maintenance tasks below; it does not restate
-  or override the protocol's prompt rules.
-- If this file and the protocol appear to conflict on prompt work, follow the
-  protocol and report the conflict to the user as a maintenance issue.
+- **On-demand references**: Read `references/scenario-patterns.md` only when
+  matching execution/learning/research prompt patterns or slimming bloated
+  rules, and `references/reliability-checks.md` only when medium/high-risk
+  checks, anti-sycophancy framing, or failure-mode diagnostics apply.
+- **Project-level skills**: `.agents/skills/prompt-system/SKILL.md` (for
+  Antigravity, Codex, and Agent-Skills runtimes) and
+  `.claude/skills/prompt-system/SKILL.md` (for Claude Code) are thin project
+  loaders pointing to `rtf-meta-prompt-system.md` and `references/`. They must
+  not duplicate or override the protocol's rules.
+- If this file or a skill wrapper appears to conflict with the protocol on
+  prompt work, follow `rtf-meta-prompt-system.md` and report the conflict to the
+  user as a maintenance issue.
 
 ## Maintenance tasks
 
@@ -27,9 +34,11 @@ described inside a prompt, not to maintaining the system itself.
 Before finishing a maintenance change:
 
 - Update the protocol's `version`, `updated` date, and title version together.
-  Keep the file name version-free so references stay valid.
-- Check this file and the protocol for new conflicts or duplicated rules.
-- Statically compare the changed protocol against `regression-cases.md`;
-  update cases when behavior changes intentionally.
+  Keep `rtf-meta-prompt-system.md` version-free in its file name so references
+  stay valid.
+- Check `AGENTS.md`, `CLAUDE.md`, project skill wrappers, `references/`, and the
+  protocol for conflicts or duplicated rules.
+- Statically compare the changed system against `regression-cases.md`; update
+  cases when behavior changes intentionally.
 - Report which behaviors changed. Call static comparison static review; do not
   present it as real-model evaluation or invent test results.
